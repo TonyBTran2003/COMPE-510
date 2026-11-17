@@ -1,0 +1,10 @@
+numpy
+pandas
+scapy
+scipy
+threadpoolctl
+scikit-learn==1.9.1
+joblib
+xgboost-cpu==3.4.1
+catboost==1.2.10
+matplotlib
