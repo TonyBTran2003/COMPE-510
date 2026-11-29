@@ -1,4 +1,4 @@
-# COMPE 510 — Network Intrusion Detection
+# COMPE 510 - Network Intrusion Detection
 
 
 ## 1. Setup (WSL / Linux / macOS)
@@ -33,13 +33,13 @@ python -m unittest discover -s tests -v
 
 Unit tests use small temporary fixtures and do not change the research datasets or results.
 
-### Real experiment — run everything
+### Real experiment - run everything
 
 ```bash
 python run_project.py
 ```
 
-### Real experiment — run each step separately (recommended)
+### Real experiment - run each step separately (recommended)
 
 | Command | What it does | Main output |
 |---|---|---|
