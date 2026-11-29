@@ -143,7 +143,3 @@ Report/                      Report checklist (not the completed final report)
 Video_Demonstration/         Recording guide
 Proposal_Presentation.pdf    Original submitted proposal slides
 ```
-
-## 6. Submission status
-
-This is a code revision, not a finished research submission. Run with actual PCAP files, inspect and interpret the new experimental outputs, verify source references, and write your 5–7 page report with a truthful contribution section and video link. Prepare the 10–15 slide final presentation and record the 1–3 minute demonstration. See `Report/README.md` and `Video_Demonstration/README.md`. Do not present synthetic results or the older pipeline's documented scores as new results. Generated data/model files are gitignored to prevent accidentally uploading large or misleading files; include the required real processed dataset and arrange raw dataset delivery per instructor instructions.
