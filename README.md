@@ -1,6 +1,5 @@
 # COMPE 510 — Network Intrusion Detection
 
-Revised and simplified code for the term project. We classify each five-second interval of CICIDS2017 network traffic as normal (0) or attack (1), using packet-header statistics. The original proposal PDF and attack schedule are included. This revision intentionally removes PCA, 1,500 historical features, and three additional classifiers; results from the old pipeline do not apply to this one.
 
 ## 1. Setup (WSL / Linux / macOS)
 
