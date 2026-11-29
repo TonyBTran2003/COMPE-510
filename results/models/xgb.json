@@ -1,0 +1,60 @@
+{
+  "parameters": {
+    "max_depth": 3
+  },
+  "validation_ap": 0.41193197075011245,
+  "validation_f1": 0.45948676500303093,
+  "threshold": 0.04050470516085625,
+  "fit_and_validation_seconds": 0.402563607999582,
+  "name": "xgb",
+  "display_name": "XGBoost (library)",
+  "features": [
+    "packet_count",
+    "total_bytes",
+    "mean_packet_size",
+    "std_packet_size",
+    "min_packet_size",
+    "max_packet_size",
+    "tcp_count",
+    "udp_count",
+    "other_count",
+    "unique_src_ips",
+    "unique_dst_ips",
+    "unique_src_ports",
+    "unique_dst_ports",
+    "syn_count",
+    "ack_count",
+    "rst_count"
+  ],
+  "dataset_id": "2d5787b2fc09bb16913d2e49fd428836ae6832013eef5c75f8392c72468d846d",
+  "candidates": [
+    {
+      "parameters": {
+        "max_depth": 3
+      },
+      "validation_ap": 0.41193197075011245,
+      "validation_f1": 0.45948676500303093,
+      "threshold": 0.04050470516085625,
+      "fit_and_validation_seconds": 0.402563607999582
+    },
+    {
+      "parameters": {
+        "max_depth": 5
+      },
+      "validation_ap": 0.38750109595672944,
+      "validation_f1": 0.4507590502140911,
+      "threshold": 0.02868967317044735,
+      "fit_and_validation_seconds": 0.1638105390002238
+    }
+  ],
+  "fixed_parameters": {
+    "learning_rate": 0.05,
+    "n_estimators": 150,
+    "objective": "binary:logistic",
+    "tree_method": "hist",
+    "seed": 510
+  },
+  "training_rows": 17765,
+  "validation_rows": 5830,
+  "synthetic": false
+}

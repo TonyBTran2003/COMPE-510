@@ -1,9 +1,26 @@
-# Raw packet captures and generated large tables must not go into Git.
-data/
-datasets/
-output/
-__pycache__/
+# Python virtual environment
 .venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Raw packet captures
 *.pcap
 *.pcapng
-*.packets.csv.gz
+
+# Large intermediate datasets
+data/*
+!data/intervals.csv
+!data/capture_manifest.json
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db

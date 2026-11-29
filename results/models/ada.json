@@ -1,0 +1,58 @@
+{
+  "parameters": {
+    "n_estimators": 100
+  },
+  "validation_ap": 0.3741664116906839,
+  "validation_f1": 0.47450369793694047,
+  "threshold": 0.2701513789227084,
+  "fit_and_validation_seconds": 1.5186859550003646,
+  "name": "ada",
+  "display_name": "AdaBoost (scikit-learn)",
+  "features": [
+    "packet_count",
+    "total_bytes",
+    "mean_packet_size",
+    "std_packet_size",
+    "min_packet_size",
+    "max_packet_size",
+    "tcp_count",
+    "udp_count",
+    "other_count",
+    "unique_src_ips",
+    "unique_dst_ips",
+    "unique_src_ports",
+    "unique_dst_ports",
+    "syn_count",
+    "ack_count",
+    "rst_count"
+  ],
+  "dataset_id": "2d5787b2fc09bb16913d2e49fd428836ae6832013eef5c75f8392c72468d846d",
+  "candidates": [
+    {
+      "parameters": {
+        "n_estimators": 50
+      },
+      "validation_ap": 0.3534014316554561,
+      "validation_f1": 0.47555729370355887,
+      "threshold": 0.23124183348237595,
+      "fit_and_validation_seconds": 0.7865914789999806
+    },
+    {
+      "parameters": {
+        "n_estimators": 100
+      },
+      "validation_ap": 0.3741664116906839,
+      "validation_f1": 0.47450369793694047,
+      "threshold": 0.2701513789227084,
+      "fit_and_validation_seconds": 1.5186859550003646
+    }
+  ],
+  "fixed_parameters": {
+    "learning_rate": 0.5,
+    "base_tree_depth": 1,
+    "seed": 510
+  },
+  "training_rows": 17765,
+  "validation_rows": 5830,
+  "synthetic": false
+}

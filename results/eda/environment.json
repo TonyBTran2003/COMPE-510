@@ -1,0 +1,14 @@
+{
+  "python": "3.12.15",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "scapy": "2.8.0",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0",
+    "streamlit": "1.67.0"
+  }
+}

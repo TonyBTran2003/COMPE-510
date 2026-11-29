@@ -1,0 +1,59 @@
+{
+  "parameters": {
+    "max_depth": 5
+  },
+  "validation_ap": 0.39398965796632596,
+  "validation_f1": 0.452688620258441,
+  "threshold": 0.05618566372997684,
+  "fit_and_validation_seconds": 0.9193916499998522,
+  "name": "forest",
+  "display_name": "Random Forest (from scratch)",
+  "features": [
+    "packet_count",
+    "total_bytes",
+    "mean_packet_size",
+    "std_packet_size",
+    "min_packet_size",
+    "max_packet_size",
+    "tcp_count",
+    "udp_count",
+    "other_count",
+    "unique_src_ips",
+    "unique_dst_ips",
+    "unique_src_ports",
+    "unique_dst_ports",
+    "syn_count",
+    "ack_count",
+    "rst_count"
+  ],
+  "dataset_id": "2d5787b2fc09bb16913d2e49fd428836ae6832013eef5c75f8392c72468d846d",
+  "candidates": [
+    {
+      "parameters": {
+        "max_depth": 5
+      },
+      "validation_ap": 0.39398965796632596,
+      "validation_f1": 0.452688620258441,
+      "threshold": 0.05618566372997684,
+      "fit_and_validation_seconds": 0.9193916499998522
+    },
+    {
+      "parameters": {
+        "max_depth": 9
+      },
+      "validation_ap": 0.3843181250417952,
+      "validation_f1": 0.44419030192131753,
+      "threshold": 0.06768174387760831,
+      "fit_and_validation_seconds": 1.9180915930000992
+    }
+  ],
+  "fixed_parameters": {
+    "n_trees": 30,
+    "min_leaf": 10,
+    "seed": 510,
+    "features_per_split": "sqrt(d)"
+  },
+  "training_rows": 17765,
+  "validation_rows": 5830,
+  "synthetic": false
+}

@@ -1,0 +1,33 @@
+{
+  "dataset": "CICIDS2017",
+  "captures": [
+    {
+      "file": "Monday-WorkingHours.pcap",
+      "bytes": 10822507416,
+      "packets": 11709971
+    },
+    {
+      "file": "Tuesday-WorkingHours.pcap",
+      "bytes": 11048283608,
+      "packets": 11551954
+    },
+    {
+      "file": "Wednesday-workingHours.pcap",
+      "bytes": 13420789612,
+      "packets": 13788878
+    },
+    {
+      "file": "Thursday-WorkingHours.pcap",
+      "bytes": 8302500180,
+      "packets": 9322025
+    },
+    {
+      "file": "Friday-WorkingHours.pcap",
+      "bytes": 8839309056,
+      "packets": 9997874
+    }
+  ],
+  "raw_bytes": 52433389872,
+  "packets": 56370702,
+  "packet_csv_bytes": 3583953796
+}

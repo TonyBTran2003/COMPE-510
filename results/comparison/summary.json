@@ -1,0 +1,11 @@
+{
+  "app_model": "xgb",
+  "selection_rule": "highest validation AP, never test AP; ties use fixed model order",
+  "dataset_id": "2d5787b2fc09bb16913d2e49fd428836ae6832013eef5c75f8392c72468d846d",
+  "validation_ap": 0.41193197075011245,
+  "synthetic": false,
+  "test_baseline_ap": 0.26284925836495343,
+  "selected_test_ap": 0.5692159474323822,
+  "minimum_goal_met_by_selected_model": true,
+  "stretch_goal_met_by_selected_model": false
+}
