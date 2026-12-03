@@ -94,13 +94,17 @@ class RandomForest:
         self.min_leaf = min_leaf
         self.seed = seed
 
-    def fit(self, X, y):
+    def fit(self, X, y, sample_weight=None):
         X, y = np.asarray(X, dtype=float), np.asarray(y, dtype=int)
         rng = np.random.default_rng(self.seed)
         self.trees = []
+        probabilities = None if sample_weight is None else np.asarray(sample_weight, dtype=float)
+        if probabilities is not None:
+            probabilities = probabilities / probabilities.sum()
         for _ in range(self.n_trees):
             # Sample n training rows with replacement (bootstrap).
-            indices = rng.integers(0, len(y), size=len(y))
+            indices = (rng.integers(0, len(y), size=len(y)) if probabilities is None
+                       else rng.choice(len(y), size=len(y), replace=True, p=probabilities))
             tree_rng = np.random.default_rng(rng.integers(0, 2**32))
             tree = DecisionTree(self.max_depth, self.min_leaf, tree_rng)
             tree.fit(X[indices], y[indices])

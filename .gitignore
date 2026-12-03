@@ -1,26 +1,20 @@
-# Python virtual environment
+# Python environment and generated caches
 .venv/
-
-# Python cache
 __pycache__/
 *.pyc
 .pytest_cache/
 
-# Raw packet captures
+# Raw captures and huge intermediate data
 *.pcap
 *.pcapng
-
-# Large intermediate datasets
 data/*
 !data/intervals.csv
 !data/capture_manifest.json
 
-# Environment variables and credentials
+# Local credentials and editor files
 .env
 .env.*
 !.env.example
-
-# Editor and system files
 .vscode/
 .DS_Store
 Thumbs.db

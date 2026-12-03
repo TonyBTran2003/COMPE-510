@@ -1,0 +1,13 @@
+{
+  "app_model": "logistic",
+  "selection_rule": "highest validation AP, never test AP; ties use fixed model order",
+  "dataset_id": "2d5787b2fc09bb16913d2e49fd428836ae6832013eef5c75f8392c72468d846d",
+  "validation_ap": 0.6729627659804068,
+  "synthetic": false,
+  "feature_mode": "log_temporal",
+  "threshold_policy": "f0.5",
+  "test_baseline_ap": 0.26284925836495343,
+  "selected_test_ap": 0.651652772014228,
+  "minimum_goal_met_by_selected_model": true,
+  "stretch_goal_met_by_selected_model": false
+}

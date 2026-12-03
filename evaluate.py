@@ -13,6 +13,7 @@ from sklearn.metrics import (accuracy_score, average_precision_score, precision_
                              ConfusionMatrixDisplay)
 from config import DATA, RESULTS, FEATURES, MODEL_NAMES
 from data_utils import load_intervals, get_split, dataset_id
+from feature_engineering import build_features
 
 
 def metrics(y, scores, threshold):
@@ -42,6 +43,7 @@ def main(data_dir=DATA, results_dir=RESULTS):
         bundles[name] = bundle
     selected = max(bundles, key=lambda name: round(bundles[name]["validation_ap"], 12))
     rows = []
+    fallback_rows = []
     for split in ("validation", "test"):
         X, y, part = get_split(table, split)
         prevalence = float(y.mean())
@@ -49,12 +51,19 @@ def main(data_dir=DATA, results_dir=RESULTS):
         fig, ax = plt.subplots(figsize=(7, 5))
         ax.axhline(prevalence, linestyle="--", color="gray", label=f"No-skill AP={prevalence:.3f}")
         for name, bundle in bundles.items():
-            scores = bundle["model"].predict_proba(X)[:, 1]
+            scores = bundle["model"].predict_proba(build_features(part, bundle.get("feature_mode", "raw")))[:, 1]
             threshold = bundle["threshold"]
             values = metrics(y, scores, threshold)
             rows.append({"model": name, "split": split, "threshold": threshold,
-                         "baseline_ap": prevalence, "selected_for_app": name == selected,
+                         "baseline_ap": prevalence, "baseline_accuracy": max(prevalence, 1 - prevalence),
+                         "feature_mode": bundle.get("feature_mode", "raw"),
+                         "threshold_policy": bundle.get("threshold_policy", "f1"), "selected_for_app": name == selected,
                          **values})
+            if 'static_fallback' in bundle:
+                fallback = bundle['static_fallback']
+                fscores = fallback['model'].predict_proba(build_features(part, fallback['feature_mode']))[:, 1]
+                fallback_rows.append({'model': name, 'split': split, 'feature_mode': fallback['feature_mode'],
+                                      'threshold': fallback['threshold'], **metrics(y, fscores, fallback['threshold'])})
             pred = (scores >= threshold).astype(int)
             pd.DataFrame({"window_start": part["window_start"], "actual": y,
                           "attack_score": scores, "prediction": pred}).to_csv(
@@ -70,6 +79,11 @@ def main(data_dir=DATA, results_dir=RESULTS):
         ax.set(xlabel="Recall", ylabel="Precision", title=f"Precision-recall: {split}", xlim=(0, 1), ylim=(0, 1.03))
         ax.legend(); fig.tight_layout(); fig.savefig(folder / f"precision_recall_{split}.png", dpi=160); plt.close(fig)
     frame = pd.DataFrame(rows)
+    fallback_path = folder / "static_fallback_metrics.csv"
+    if fallback_rows:
+        pd.DataFrame(fallback_rows).to_csv(fallback_path, index=False)
+    else:
+        fallback_path.unlink(missing_ok=True)
     frame.to_csv(folder / "metrics.csv", index=False)
     frame.pivot(index="model", columns="split", values="average_precision").to_csv(folder / "average_precision.csv")
     test = frame[frame["split"] == "test"]
@@ -83,6 +97,8 @@ def main(data_dir=DATA, results_dir=RESULTS):
     summary = {"app_model": selected, "selection_rule": "highest validation AP, never test AP; ties use fixed model order",
                "dataset_id": fingerprint, "validation_ap": bundles[selected]["validation_ap"],
                "synthetic": bundles[selected]["synthetic"],
+               "feature_mode": bundles[selected].get("feature_mode", "raw"),
+               "threshold_policy": bundles[selected].get("threshold_policy", "f1"),
                "test_baseline_ap": float(test["baseline_ap"].iloc[0]),
                "selected_test_ap": float(test.loc[test["model"] == selected, "average_precision"].iloc[0]),
                "minimum_goal_met_by_selected_model": bool(test.loc[test["model"] == selected, "average_precision"].iloc[0] > test["baseline_ap"].iloc[0]),
