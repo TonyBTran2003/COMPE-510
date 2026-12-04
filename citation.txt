@@ -1,0 +1,5 @@
+Zhang et al. (2005), Network Anomography
+https://www.usenix.org/legacy/event/imc05/tech/full_papers/zhang/zhang.pdf
+
+Elsayed et al. (2026), Dimensionality Reduction for Cyberattack Classification: A Comparative Evaluation of PCA and Linear Predictive Coding
+https://arxiv.org/abs/2606.05584
