@@ -1,4 +1,4 @@
-# COMPE 510 — Network Intrusion Detection
+# COMPE 510 - Network Intrusion Detection
 
 Performance-improvement revision of the four-model COMPE 510 project. We classify each five-second interval of CICIDS2017 network traffic as normal (0) or attack (1), using packet-header statistics. The original proposal PDF and inherited attack schedule are included. The original 16 input columns are unchanged. This revision compares more settings, class weights, ratios, log transforms and compact causal history without PCA or extra algorithms.
 
@@ -70,13 +70,13 @@ python -m unittest discover -s tests -v
 
 Unit tests use small temporary fixtures and do not change the research datasets or results.
 
-### Real experiment — run everything
+### Real experiment - run everything
 
 ```bash
 python run_project.py
 ```
 
-### Real experiment — run each step separately (recommended)
+### Real experiment - run each step separately (recommended)
 
 | Command | What it does | Main output |
 |---|---|---|
