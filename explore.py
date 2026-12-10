@@ -72,7 +72,7 @@ def main(data_dir=DATA, results_dir=RESULTS):
         ax.plot(elapsed, part["packet_count"], linewidth=0.7, label="Packets")
         ax.fill_between(elapsed.to_numpy(), 0, 1, where=part["label"].eq(1).to_numpy(),
                         transform=ax.get_xaxis_transform(), alpha=0.2, color="red", label="Scheduled attack")
-        ax.set(title=day, ylabel="Packets / 5 s", xlabel="Hours since first interval")
+        ax.set(title=day, ylabel="Packets / 5 s", xlabel="Working Hour")
     axes[0, 0].legend(loc="upper right"); fig.tight_layout(); fig.savefig(folder / "traffic_over_time.png", dpi=160); plt.close(fig)
     print(summary.to_string(index=False)); print(f"EDA saved to {folder}")
 

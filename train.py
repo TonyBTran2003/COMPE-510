@@ -1,4 +1,4 @@
-"""Train four classifiers; select features, weights and settings on Thursday only."""
+"""Train four classifiers; select features and settings on Thursday only."""
 import argparse
 import json
 import time
@@ -78,14 +78,6 @@ def choose_threshold(y, scores):
     return d['threshold'], d['validation_f1']
 
 
-def training_weights(y, weighting):
-    if weighting == 'none':
-        return None
-    ratio = (y == 0).sum() / (y == 1).sum()
-    multiplier = np.sqrt(ratio) if weighting == 'sqrt_balanced' else ratio
-    return np.where(y == 1, multiplier, 1.0)
-
-
 def train_model(name, data_dir=DATA, results_dir=RESULTS, policy='f0.5', min_recall=.5,
                 search='expanded'):
     table = load_intervals(data_dir)
@@ -96,26 +88,25 @@ def train_model(name, data_dir=DATA, results_dir=RESULTS, policy='f0.5', min_rec
     best = best_static = None
     print(f'Training {MODEL_NAMES[name]}', flush=True)
 
-    def trial(params, mode='raw', weighting='none'):
+    def trial(params, mode='raw'):
         nonlocal best, best_static
         settings = {**DEFAULTS[name], **params}
         if mode not in cache:
             cache[mode] = (build_features(train, mode), build_features(val, mode))
         X_train, X_val = cache[mode]
-        weights = training_weights(y_train, weighting)
         started = time.perf_counter()
         with threadpool_limits(limits=2):
             model = factory(**settings)
-            model.fit(X_train, y_train, **({} if weights is None else {'sample_weight': weights}))
+            model.fit(X_train, y_train)
             scores = model.predict_proba(X_val)[:, 1]
         ap = float(average_precision_score(y_val, scores))
-        record = {'parameters': settings, 'feature_mode': mode, 'weighting': weighting,
+        record = {'parameters': settings, 'feature_mode': mode,
                   'model_features': feature_names(mode), 'validation_ap': ap,
                   **threshold_details(y_val, scores, policy, min_recall),
                   'fit_and_validation_seconds': time.perf_counter() - started}
         trials.append(record)
         candidate = {**record, 'model': model}
-        print(f'  {mode}, {weighting}, {params}: AP={ap:.4f}, '
+        print(f'  {mode}, {params}: AP={ap:.4f}, '
               f'accuracy={record["validation_accuracy"]:.4f}, recall={record["validation_recall"]:.4f}', flush=True)
         if best is None or ap > best['validation_ap'] + 1e-12:
             best = candidate
@@ -126,21 +117,10 @@ def train_model(name, data_dir=DATA, results_dir=RESULTS, policy='f0.5', min_rec
     for params in grid[:2] if search == 'original' else grid:
         trial(params)
     if search != 'original':
-        # Stage 2: feature ablation at the best raw settings, then class weighting.
+        # Stage 2: feature ablation at the best raw settings.
         params = best['parameters'].copy()
-        modes = ['ratios', 'temporal']
-        if name == 'logistic':
-            modes += ['log_ratios', 'log_temporal']
-        for mode in modes:
+        for mode in ('ratios', 'temporal'):
             trial(params, mode)
-        params, mode = best['parameters'].copy(), best['feature_mode']
-        for weighting in ('sqrt_balanced', 'balanced'):
-            trial(params, mode, weighting)
-        # If history wins, retain a separately tuned static model for single inputs.
-        if 'temporal' in best['feature_mode']:
-            params, mode = best_static['parameters'].copy(), best_static['feature_mode']
-            for weighting in ('sqrt_balanced', 'balanced'):
-                trial(params, mode, weighting)
 
     metadata = {k: v for k, v in best.items() if k != 'model'}
     metadata.update(name=name, display_name=MODEL_NAMES[name], features=FEATURES,
@@ -157,7 +137,7 @@ def train_model(name, data_dir=DATA, results_dir=RESULTS, policy='f0.5', min_rec
     (folder / f'{name}.json').write_text(json.dumps(metadata, indent=2))
     pd.DataFrame(trials).to_csv(folder / f'{name}_trials.csv', index=False)
     (results_dir / 'comparison' / 'summary.json').unlink(missing_ok=True)
-    print(f'  Selected {best["feature_mode"]}, {best["weighting"]}, {best["parameters"]}; '
+    print(f'  Selected {best["feature_mode"]}, {best["parameters"]}; '
           f'AP={best["validation_ap"]:.4f}, threshold={best["threshold"]:.4f}', flush=True)
     return metadata
 

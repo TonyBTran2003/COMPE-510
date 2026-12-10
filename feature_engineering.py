@@ -7,7 +7,7 @@ from data_utils import feature_matrix
 RATIO_NAMES = ['tcp_ratio', 'udp_ratio', 'syn_ratio', 'rst_ratio', 'ack_ratio',
                'src_port_diversity', 'dst_port_diversity', 'size_variability']
 HISTORY_WINDOWS = (6, 12, 60)  # preceding 30, 60, 300 seconds
-MODES = ('raw', 'ratios', 'log_ratios', 'temporal', 'log_temporal')
+MODES = ('raw', 'ratios', 'temporal')
 
 
 def safe_ratio(a, b):
@@ -16,13 +16,13 @@ def safe_ratio(a, b):
 
 def feature_names(mode):
     if mode not in MODES:
-        raise ValueError(f'Unknown feature mode: {mode}')
+        raise ValueError(f'Unsupported feature mode {mode!r}. Retrain and evaluate with the current feature modes.')
     names = list(FEATURES)
     if mode != 'raw':
         names += RATIO_NAMES
-    if 'temporal' in mode:
+    if mode == 'temporal':
         names += [f'{f}_past_{n * WINDOW_SECONDS}s_mean' for n in HISTORY_WINDOWS for f in FEATURES]
-    return [f'log1p_{f}' for f in names] if mode.startswith('log_') else names
+    return names
 
 
 def has_history_input(table):
@@ -49,7 +49,7 @@ def build_features(table, mode='raw'):
                               safe_ratio(c['unique_dst_ports'], c['packet_count']),
                               safe_ratio(c['std_packet_size'], c['mean_packet_size'])])
     blocks = [X, ratios]
-    if 'temporal' in mode:
+    if mode == 'temporal':
         if not has_history_input(table):
             raise ValueError('Temporal features require chronological Unix-second window_start values.')
         t = pd.to_numeric(table['window_start'], errors='raise').to_numpy(dtype=float)
@@ -68,5 +68,4 @@ def build_features(table, mode='raw'):
             past = frame.groupby(groups, sort=False).transform(
                 lambda v: v.shift(1).rolling(n, min_periods=1).mean()).fillna(0)
             blocks.append(past.to_numpy())
-    result = np.column_stack(blocks)
-    return np.log1p(result) if mode.startswith('log_') else result
+    return np.column_stack(blocks)

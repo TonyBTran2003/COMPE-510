@@ -5,9 +5,8 @@ import pandas as pd
 from config import FEATURES
 from feature_engineering import build_features, feature_names
 from models.logistic_regression import LogisticRegression
-from models.random_forest import RandomForest
 from predict import predict_table
-from train import threshold_details, training_weights
+from train import threshold_details
 from evaluate import metrics
 
 
@@ -20,13 +19,12 @@ class ImprovementsTests(unittest.TestCase):
         self.table['window_start'] = [0, 5, 10, 86400, 86405]
         self.table['label'] = [0, 1, 0, 1, 0]
 
-    def test_ratios_and_logs(self):
+    def test_ratios(self):
         ratios = build_features(self.table, 'ratios')
         self.assertEqual(ratios.shape, (5, 24))
         np.testing.assert_allclose(ratios[:, 16], [.5, .5, 1/3, .5, .5])
         np.testing.assert_allclose(ratios[:, 18], [.2, .5, 0, .05, .08])
         self.assertTrue(np.isfinite(ratios).all())
-        np.testing.assert_allclose(build_features(self.table, 'log_ratios'), np.log1p(ratios))
 
     def test_history_no_lookahead_and_day_reset(self):
         X = build_features(self.table, 'temporal')
@@ -57,15 +55,6 @@ class ImprovementsTests(unittest.TestCase):
                 best = max(metrics(y, scores, t)['accuracy'] for t in np.unique(scores)
                            if metrics(y, scores, t)['recall'] >= .5)
                 self.assertAlmostEqual(actual['accuracy'], best)
-
-    def test_class_weights(self):
-        y = np.array([0, 0, 0, 0, 1])
-        np.testing.assert_array_equal(training_weights(y, 'balanced'), [1, 1, 1, 1, 4])
-        X = np.zeros((5, 1))
-        lr = LogisticRegression(epochs=500).fit(X, y, sample_weight=training_weights(y, 'balanced'))
-        self.assertAlmostEqual(lr.predict_proba(X)[0, 1], .5)
-        rf = RandomForest(n_trees=20, min_leaf=1).fit(X, y, sample_weight=training_weights(y, 'balanced'))
-        self.assertTrue(np.isfinite(rf.predict_proba(X)).all())
 
     def test_static_fallback(self):
         y = self.table.label.to_numpy()

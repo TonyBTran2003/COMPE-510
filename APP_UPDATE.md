@@ -1,10 +1,8 @@
 # Improved model selector and interface
 
-Copy `app.py` and `predict.py` into the project root and `tests/test_model_selection.py` into the existing `tests/` directory. Keep the existing `data/`, `results/`, `results_improved/`, `.venv/`, and `.git/` folders. No retraining or PCAP extraction required.
+Run `python run_project.py --reuse-processed --results-dir results_temporal` to train and evaluate using the current feature modes. Then start the app with `streamlit run app.py -- --results-dir results_temporal`.
 
-Run `python -m unittest discover -s tests -v` (15 tests), then `streamlit run app.py -- --results-dir results_improved`.
-
-The application also prefers `results_improved/` automatically if it exists. Use `--results-dir results` to explicitly request original artifacts; compatibility with older pickled models is not guaranteed after changes to the model classes. The improved models are the intended artifacts.
+The app defaults to `results/` when no results directory is supplied. Retrain before using models from older experiments that depend on retired feature modes.
 
 Select one of four algorithms; Logistic Regression is recommended by validation AP. Choose a captured example, upload a feature CSV, or enter values manually. The UI displays the active model's feature count, validation AP and threshold. With timestamps, historical models use prior contiguous windows; captured examples include up to 60 preceding windows. Timestamp-free inputs use the selected algorithm's separately trained static fallback. Use Predict traffic and download the output. The first normal/attack-labeled example is selected by the schedule, not by model correctness.
 

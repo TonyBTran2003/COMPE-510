@@ -4,7 +4,7 @@ import joblib
 import numpy as np
 from config import FEATURES, MODEL_NAMES
 from data_utils import dataset_id
-from feature_engineering import build_features, has_history_input
+from feature_engineering import build_features, feature_names, has_history_input
 
 
 def load_summary(data_dir, results_dir):
@@ -32,6 +32,9 @@ def load_model(data_dir, results_dir, name):
         raise ValueError('Recommended model is stale. Run evaluate.py again.')
     if bundle.get('synthetic'):
         raise ValueError('Use a model trained on the real dataset.')
+    feature_names(bundle.get('feature_mode', 'raw'))
+    if 'static_fallback' in bundle:
+        feature_names(bundle['static_fallback']['feature_mode'])
     return bundle
 
 

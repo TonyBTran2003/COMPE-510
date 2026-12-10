@@ -20,12 +20,10 @@ FEATURE_LABELS.update(tcp_count='TCP packets', udp_count='UDP packets',
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data-dir', type=Path, default=DATA)
-    parser.add_argument('--results-dir', type=Path, default=None)
+    parser.add_argument('--results-dir', type=Path, default=RESULTS)
     args = parser.parse_args()
     data_dir = args.data_dir
-    # Prefer improved results when present, but never silently fall back after a broken run.
-    improved = RESULTS.parent / 'results_improved'
-    results_dir = args.results_dir if args.results_dir is not None else (improved if improved.exists() else RESULTS)
+    results_dir = args.results_dir
     st.set_page_config(page_title='Network Intrusion Detection', page_icon='🛡️', layout='wide')
     st.title('Network Intrusion Detection')
     st.caption('COMPE 510 • Classify five-second traffic intervals as normal or potential attack.')
