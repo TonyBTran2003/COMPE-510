@@ -26,4 +26,5 @@ MODEL_NAMES = {
     "forest": "Random Forest (from scratch)",
     "ada": "AdaBoost (scikit-learn)",
     "xgb": "XGBoost (library)",
+    "knn": "K-Nearest Neighbors (scikit-learn)",
 }

@@ -8,8 +8,13 @@ from config import DATA, RESULTS, FEATURES, MODEL_NAMES
 from data_utils import load_intervals
 from predict import load_summary, load_model, predict_table, select_input_model, captured_predictions
 
-SHORT_NAMES = {'logistic': 'Logistic Regression', 'forest': 'Random Forest',
-               'ada': 'AdaBoost', 'xgb': 'XGBoost'}
+SHORT_NAMES = {
+    'logistic': 'Logistic Regression',
+    'forest': 'Random Forest',
+    'ada': 'AdaBoost',
+    'xgb': 'XGBoost',
+    'knn': 'K-Nearest Neighbors'
+}
 FEATURE_LABELS = {f: f.replace('_', ' ').capitalize() for f in FEATURES}
 FEATURE_LABELS.update(tcp_count='TCP packets', udp_count='UDP packets',
                       syn_count='TCP SYN flags', ack_count='TCP ACK flags', rst_count='TCP RST flags',

@@ -15,7 +15,7 @@ from models.logistic_regression import LogisticRegression
 from models.random_forest import RandomForest
 from models.adaboost import make_model as make_ada
 from models.xgboost_model import make_model as make_xgb
-
+from models.knn import make_model as make_knn
 # Compact, explicit candidates rather than an expensive Cartesian grid.
 # Include the original two configurations as controls for every model.
 GRIDS = {
@@ -36,6 +36,14 @@ GRIDS = {
         {'max_depth': 2, 'n_estimators': 300}, {'max_depth': 4, 'n_estimators': 100},
         {'max_depth': 3, 'n_estimators': 300, 'learning_rate': .03, 'min_child_weight': 10,
          'subsample': .8, 'colsample_bytree': .8, 'reg_lambda': 5.0}]),
+    'knn': (make_knn, [
+    {'n_neighbors': 3},
+    {'n_neighbors': 5},
+    {'n_neighbors': 11},
+    {'n_neighbors': 21},
+    {'n_neighbors': 5, 'weights': 'uniform'},
+    {'n_neighbors': 5, 'p': 1}
+    ]),
 }
 DEFAULTS = {
     'logistic': {'learning_rate': .05, 'epochs': 600, 'l2': .001},
@@ -43,6 +51,11 @@ DEFAULTS = {
     'ada': {'n_estimators': 100, 'learning_rate': .5, 'base_tree_depth': 1},
     'xgb': {'max_depth': 3, 'n_estimators': 150, 'learning_rate': .05, 'min_child_weight': 1,
             'subsample': 1.0, 'colsample_bytree': 1.0, 'reg_lambda': 1.0},
+    'knn': {
+    'n_neighbors': 5,
+    'weights': 'distance',
+    'p': 2
+},
 }
 POLICIES = ('f1', 'f0.5', 'accuracy')
 
