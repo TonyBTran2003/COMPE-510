@@ -1,7 +1,5 @@
 # Final report checklist (5–7 pages, single column, 1-inch margins, 11-point font)
 
-This is a writing guide, not a completed report. Run the **real** pipeline first. Use new figures and measurements, never demo or original seven-model results.
-
 1. **Introduction (5 points):** Network intrusion detection and its engineering importance; five-second binary classification problem.
 2. **Related Work (7):** Read and verify at least two papers; adapt `Related_Work/Related_Work.md` and discuss differences in observation unit, labels, features and day splits.
 3. **Problem Formulation (10):** Given packet-header records and scheduled attack intervals, predict 0/1 for each 5-second window. Define x(t), y(t), input/goal/constraints, AP baseline and stretch goal. Explain that scheduled labels are interval-level, not per-packet truth.
